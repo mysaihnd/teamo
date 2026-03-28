@@ -1,0 +1,265 @@
+:root{
+  --bg1:#ffd0df;
+  --bg2:#ffb1cb;
+  --pink:#ff4d7d;
+  --text:#7a2e48;
+  --muted: rgba(122,46,72,.7);
+  --shadow: 0 18px 50px rgba(0,0,0,.18);
+  --softshadow: 0 10px 22px rgba(0,0,0,.12);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,77,125,.06), transparent 40%),
+    radial-gradient(circle at 80% 25%, rgba(255,77,125,.05), transparent 40%),
+    #ffffff;
+}
+
+/* FONDO */
+.hearts{
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* GIF FLOTANTE */
+.gif-float{
+  position: absolute;
+  bottom: -80px;
+  width: 60px;
+  pointer-events: none;
+  animation: gifUp linear infinite;
+  opacity: .9;
+}
+
+@keyframes gifUp{
+  0%{
+    transform: translateY(0) translateX(0) scale(var(--s));
+    opacity: 0;
+  }
+  10%{ opacity: .95; }
+  100%{
+    transform: translateY(-120vh) translateX(var(--dx)) scale(var(--s));
+    opacity: 0;
+  }
+}
+
+/* NUBES */
+@keyframes floatY{
+  0%,100%{ transform: translateY(0px); }
+  50%{ transform: translateY(14px); }
+}
+@keyframes driftX{
+  0%{ left:-25vw; }
+  100%{ left:110vw; }
+}
+
+.cloud{
+  position:absolute;
+  width:240px;
+  height:120px;
+  background: rgba(255, 182, 193, 0.7);
+  border-radius: 999px;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,.12));
+  opacity:.95;
+  z-index: 1;
+}
+
+.cloud::before,
+.cloud::after{
+  content:"";
+  position:absolute;
+  background: rgba(255, 182, 193, 0.75);
+  border-radius:999px;
+}
+.cloud::before{ width:120px; height:95px; left:28px; top:-32px; }
+.cloud::after{ width:150px; height:112px; right:16px; top:-40px; }
+
+.c1{ top: 8vh; animation: driftX 40s linear infinite, floatY 3s ease-in-out infinite; }
+.c2{ top: 14vh; transform: scale(.8); animation: driftX 55s linear infinite, floatY 6s ease-in-out infinite; }
+.c3{ top: 62vh; transform: scale(1.05); animation: driftX 48s linear infinite, floatY 5s ease-in-out infinite; }
+.c4{ top: 72vh; transform: scale(.9); animation: driftX 62s linear infinite, floatY 7s ease-in-out infinite; }
+
+/* CENTRO */
+.wrap{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding: 18px;
+  position:relative;
+  z-index: 2;
+}
+
+.panel{
+  width:min(560px, 92vw);
+  text-align:center;
+  position: relative;
+  z-index: 2;
+}
+
+.envelope-wrap{
+  display:grid;
+  place-items:center;
+  margin-bottom: 14px;
+}
+
+/* SOBRE */
+.envelope{
+  border:0;
+  background: transparent;
+  padding:0;
+  cursor:pointer;
+  position:relative;
+  width: 170px;
+  height: 120px;
+  outline: none;
+  filter: drop-shadow(var(--softshadow));
+  transition: transform .2s ease;
+  animation: breathe 2.5s infinite ease-in-out;
+}
+
+.envelope:hover{ transform: scale(1.08); }
+.envelope:active{ transform: scale(0.95); }
+
+@keyframes breathe{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.05); }
+}
+
+/* GIF */
+.mail-gif{
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.15));
+  animation: pulseGif 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseGif{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.05); }
+}
+
+.wing{ display: none; }
+
+/* TEXTO */
+.timer-text{
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity:.9;
+  position: relative;
+  z-index: 3;
+}
+
+#timer{ font-weight: 900; }
+
+.hint{
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  position: relative;
+  z-index: 3;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  place-items:center;
+  z-index: 50;
+}
+.modal.show{ display:grid; }
+
+.modal-backdrop{
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.25);
+  backdrop-filter: blur(5px);
+}
+
+/* CARD CON SCROLL */
+.modal-card{
+  position:relative;
+  width:min(520px, 92vw);
+  max-height: 80vh;
+  overflow-y: auto;
+
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  background-size: cover;
+  background-position: center;
+
+  transform: scale(.9);
+  opacity: 0;
+  transition: all .3s ease;
+}
+.modal.show .modal-card{
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* TEXTO */
+.message{
+  color: #000;
+  position:relative;
+  z-index: 2;
+  padding: 26px 20px 20px;
+  text-align:center;
+  line-height: 1.6;
+}
+
+/* SCROLL BONITO */
+.modal-card::-webkit-scrollbar{ width:6px; }
+.modal-card::-webkit-scrollbar-thumb{
+  background:#ff4d7d;
+  border-radius:10px;
+}
+
+/* =========================
+   ❌ BOTÓN CERRAR PRO
+   ========================= */
+.close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:50%;
+
+  display:grid;
+  place-items:center;
+
+  font-size:18px;
+  font-weight:bold;
+  color:#fff;
+  cursor:pointer;
+
+  background: rgba(255,77,125,0.9);
+  backdrop-filter: blur(6px);
+
+  box-shadow: 0 6px 18px rgba(0,0,0,.2);
+  transition: all .25s ease;
+}
+
+/* hover bonito */
+.close:hover{
+  transform: scale(1.1) rotate(90deg);
+  background: #ff2e6a;
+}
+
+/* click */
+.close:active{
+  transform: scale(0.9);
+}

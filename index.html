@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saharays</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+  <!-- Fondo con corazones -->
+  <div class="hearts" aria-hidden="true"></div>
+
+  <!-- Nubes (se mueven con CSS) -->
+  <div class="cloud c1" aria-hidden="true"></div>
+  <div class="cloud c2" aria-hidden="true"></div>
+  <div class="cloud c3" aria-hidden="true"></div>
+  <div class="cloud c4" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="panel" id="panel">
+      <div class="envelope-wrap">
+        <button class="envelope" id="envelope" aria-label="Abrir carta">
+          
+
+          <span class="mail" aria-hidden="true">
+            <img src="gif.gif" class="mail-gif" alt="gif">
+          </span>
+        </button>
+      </div>
+
+      <p class="timer-text">
+        <span id="timer">10s</span>
+      </p>
+
+      <p class="hint" id="hint">Espera</p>
+    </section>
+  </main>
+
+  <!-- MODAL / CARTELITO -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="modal-card" id="modalCard">
+      <button class="close" id="closeBtn" aria-label="Cerrar">✕</button>
+
+      <div class="message" id="message">
+        <h2></h2>
+        <p>
+          Holaaaa Mi niña hermoshaa pechiocha como te levantastes
+          me imagino que con la carita con ganitas de seguir dormida
+          tenia ganitas de hacerte una cartica para expresar lo mucho que te quiero y lo importante que eres para mi aunque estes lejitos ajsdas
+          te amo mutito mi esposita hermosa ojala y si vengas algun dia aca a visitarme y podamos estar juntos y hacer muchas cosas lindas juntos
+          Como pareja Como personas que quisieran tener una bonita vida juntos y compartir momentos felices y tristes juntos y apoyarnos mutuamente en todo lo que hagamos
+          Siempre te quiero hacer este tipo de carticas pq me hacen expresar lo que siento de una forma mas bonita y especial y me gusta que las guardes como un recuerdo 
+          de el bobito q estuvo siempre enamorado de ti y que siempre te va a querer muto muto muto
+          Solo queria Recordarte eso 
+          De que aca Siempre tendras a alguien
+          Pero siempre Sin importar lo que pase
+          Siempre me vas a tener para ayudarte claro Si es que quieres mi ayuda y apoyo en lo que sea
+          Siempre voy a estar para ti para lo que necesites y para lo que quieras compartir conmigo
+          Se que sientes que he disminuido un Poco de lo q era antes a ahora pero no es asi mi amor
+          Solo que tu niño aunque No lo demuestre Esta cansado de un Monton de cosas que le pasan
+          que no te cuenta Para que no te preocupes en cosas que no tienen solucion o que no dependen de el
+          Me duele saber que perdistes las expectativas que tenias de mi,alfinal Soy alguien remplazable 
+          No soy perfecto no soy el mejor ni de asomo No soy nadien pero ojala y este alguien
+          te haga sentir bien y te haga feliz Por lo menos, Tu si me haces Sentir contentisimo y gracias 
+          Por ser asi Conmigo de verdad aunque tu no estas fisicamente y nunca te lo digo tu me ayudastes en muchas cosas 
+          en demasiadas que si te las Cuento capaz piensas que son bobadas
+
+          Te amo mutito mi bebetita,tu niño aunque No lo creas Siempre esta feliz Por tenerte todo los dias Por poder interactuar contigo si quiera Poco Contigo
+          saharay Parece q me idealizastes Diciendo eso "se me bajaron las expectativas" aveces Siento que No soy nadien y Soy alguien namas cuando te escribo a ti
+          nss saharay no te quise seguir escribiendo ayer pqq no me gusta cuando te pones asi de esa manera cuando andas asi de sequita :c
+          de todas maneras entiendo pq te pones asi por q es Por mi culpa Por no contanrte las cosas y mentir Sobre algo que me Preguntabas muchas veces
+          Pero alcabo esto No lo hago para ponerte estas cositas 
+          perdon Por ser aburrido saharay;c 
+          Perdon Por ser Siempre Lo mismo
+          nose porque deje demostrar Todo tan rapido capaz si hubiera sido mas lento No hubieras tenido
+          las expectativas tan altas de mi y capaz no te hubieras decepcionado tanto de mi
+          quisiera ser Lo que tu quieres que sea 
+          Lo intento aunque No lo creas 
+          "Por eso es que desconfiaba tanto de ti" palabra que me dolio mucho leer 
+          pero entiendo que te hayas sentido asi por mi culpa y por no ser alguien de confianza para ti
+          pero ojala y pueda ser alguien de confianza para ti algun dia y que puedas confiar en mi y que no te sientas 
+          asi de decepcionada :c
+          ojala y vernos Pronto y poder abrazarte todavia lo deseo como el primemr dia que te vi
+          gracias de verdad saharay este mes y estas ultimas 4 semanas han sido de las mejores de mi vida 
+          y me siento muy feliz de haber podido compartirlas contigo aunque sea a la distancia
+          y algunos dias alla en tu pueblito akjsdkajw
+          te amo mi bebetita hermosa y espero que podamos seguir compartiendo momentos juntos aunque sea a la distancia por mucho tiempo mas
+          te amo Mucho Mi esposita 
+
+
+
+        
+    
+          
+         
+
+
+                   
+          
+          
+          
+          
+          
+          
+          <br><br>
+
+
+          
+         </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO (NO autoplay; lo arrancamos con click del sobre para que GitHub lo permita) -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="gor.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
